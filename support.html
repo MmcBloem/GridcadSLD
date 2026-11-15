@@ -1,11 +1,638 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Support | gridCAD SLD</title><meta name="description" content="Contact gridCAD SLD support and find help with iCloud drawings, Library imports, Pro restoration and custom calculators."><meta name="theme-color" content="#091d2c"><link rel="icon" href="app-icon.png"><link rel="stylesheet" href="styles.css"></head>
-<body><a class="skip" href="#main">Skip to content</a><header><div class="wrap nav"><a class="brand" href="index.html"><img src="app-icon.png" width="42" height="42" alt="">gridCAD SLD</a><nav aria-label="Main navigation"><a href="index.html">Overview</a><a href="support.html" aria-current="page">Support</a><a href="privacy.html">Privacy</a></nav></div></header>
-<main id="main"><div class="wrap page-heading"><p class="eyebrow">Help & contact</p><h1>Support for gridCAD SLD</h1><p class="lead">Practical answers for your drawings, Library and Pro access.</p></div><div class="wrap content-grid"><aside class="contents" aria-label="On this page"><strong>On this page</strong><a href="#contact">Contact support</a><a href="#report">Report a problem</a><a href="#help">Common questions</a></aside><article class="article"><section id="contact"><h2>Contact the developer</h2><p>For technical help, feature requests or privacy questions, contact Michael McIntyre.</p><p class="contact"><a href="mailto:mikegencor1@gmail.com?subject=gridCAD%20SLD%20Support">mikegencor1@gmail.com</a></p><p class="fine">Opening the email link uses your mail app. This website does not submit a support form or automatically upload your files.</p></section><section id="report"><h2>Help us reproduce the problem</h2><ul><li>App version and build number from About gridCAD SLD.</li><li>Device model and operating-system version.</li><li>The steps you took, what you expected, and what happened.</li><li>A screenshot or diagnostic report, if useful and safe to share.</li></ul><p>Avoid sending confidential drawings, client details, passwords or payment information. Use a small example drawing where possible.</p></section><section id="help"><h2>Common questions</h2>
-<details><summary>How should I use one iCloud drawing on two devices?</summary><p>Save the drawing to iCloud Drive using the app’s file controls. Finish editing on the first device, confirm the drawing is saved and allow iCloud to sync before opening it on the second device. Avoid editing the same file on both devices at once. If the app reports that the file changed elsewhere, save a copy with a different name to preserve your changes before reopening the latest file.</p></details>
-<details><summary>How do I share my complete Library?</summary><p>In Library, choose Export Entire Library and save the .gridLibrary file. On the other device, use Import Entire Library and select that file. Review its contents and duplicate options before importing. Skip keeps existing matching items; Keep Both creates additional items; Replace replaces matching items. Library package transfer requires Pro.</p><p>In versions that support file associations, opening a .gridLibrary file from Files or Finder also starts the import workflow. Existing .zip symbol packages can be imported through the Library’s Import command.</p></details>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Support &amp; Feature Guide | GridCAD Electrical</title>
+  <meta name="description" content="Get help with GridCAD Electrical. Explore drafting, wiring, simulation, Project Documents and PDF publishing, with Standard and Pro availability for each feature.">
+  <meta name="theme-color" content="#091d2c">
+  <link rel="icon" href="app-icon.png">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .support-hero { padding: 56px 0 46px }
+    .support-hero h1 { max-width: 760px }
+    .support-hero .actions { margin-bottom: 0 }
+    .support-hero .button { width: auto }
+    .support-grid { padding-top: 32px }
+    .contents { max-height: calc(100vh - 48px); overflow-y: auto }
+    .contents .topic-links { margin: 4px 0 12px; padding-left: 13px; border-left: 2px solid var(--line) }
+    .contents a:hover { text-decoration: underline }
+    .feature-tools { align-items: end; display: grid; gap: 14px; grid-template-columns: 2fr 1fr; margin: 22px 0 8px }
+    .feature-tools label { display: grid; gap: 5px; min-width: 0; font-size: 14px; font-weight: 700 }
+    .feature-tools input, .feature-tools select { background: white; border: 1px solid #8da6b8; border-radius: 8px; color: var(--ink); font: inherit; font-weight: 450; padding: 10px 11px; width: 100%; min-height: 44px }
+    .feature-tools :focus-visible { outline: 3px solid var(--blue); outline-offset: 2px }
+    .article .filter-status { color: var(--muted); font-size: 14px; margin: 6px 0 18px }
+    .catalogue .topic { scroll-margin-top: 20px }
+    .catalogue .topic + .topic { margin-top: 26px; padding-top: 24px }
+    .catalogue .topic h3 { font-size: 22px; margin-bottom: 7px }
+    .article .topic-note { color: var(--muted); margin-bottom: 14px }
+    .capabilities { margin: 0; border-top: 1px solid var(--line) }
+    .capability { display: grid; grid-template-columns: minmax(130px, 0.9fr) minmax(0, 1.8fr); gap: 8px 20px; padding: 13px 10px; border-bottom: 1px solid var(--line) }
+    .capability:nth-child(odd) { background: var(--paper) }
+    .capability dt { font-weight: 675; line-height: 1.4 }
+    .capability dd { margin: 0; color: var(--muted); font-size: 15px }
+    .article .editions { display: flex; flex-wrap: wrap; gap: 6px 12px; list-style: none; padding: 0; margin: 7px 0 0 }
+    .article .editions li { font-size: 12px }
+    .edition { display: inline-block; border-radius: 5px; background: #e6edf2; color: #253e50; font-weight: 750; padding: 1px 7px }
+    .edition.pro { background: #d9eefb; color: #075278 }
+    .qualifier { margin-left: 3px }
+    .article .fine { font-size: 14px }
+    [hidden] { display: none !important }
+    @media (max-width: 850px) {
+      .contents { max-height: none; overflow: visible }
+      .contents .topic-links { display: flex; flex-wrap: wrap; gap: 0 14px; flex-basis: 100%; order: 1 }
+    }
+    @media (max-width: 540px) {
+      .support-hero { padding: 38px 0 34px }
+      .feature-tools, .capability { grid-template-columns: 1fr }
+      .capability { padding: 12px 10px; gap: 4px }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="index.html"><img src="app-icon.png" width="42" height="42" alt="">GridCAD Electrical</a>
+      <nav aria-label="Main navigation">
+        <a href="index.html">Overview</a>
+        <a href="support.html" aria-current="page">Support</a>
+        <a href="privacy.html">Privacy</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <div class="hero support-hero">
+      <div class="wrap">
+        <h1>GridCAD Electrical Support</h1>
+        <p class="lead">Find a tool, check whether it’s included in Standard or Pro, or get help with a drawing or project.</p>
+        <div class="actions">
+          <a class="button" href="#features">Browse features</a>
+          <a class="button secondary" href="#contact">Contact support</a>
+        </div>
+      </div>
+    </div>
+    <div class="wrap content-grid support-grid">
+      <aside class="contents" aria-label="On this page">
+        <strong>On this page</strong>
+        <a href="#features">Feature guide</a>
+        <div class="topic-links">
+          <a href="#drafting">CAD drafting</a>
+          <a href="#schematics">Electrical schematics</a>
+          <a href="#simulation">Simulation and ladder</a>
+          <a href="#engineering">Calculations and enclosures</a>
+          <a href="#library">Reusable Library</a>
+          <a href="#publishing">Sheets and file exchange</a>
+          <a href="#documents">Project Documents</a>
+          <a href="#workspace">Workspace and recovery</a>
+        </div>
+        <a href="#help">Common questions</a>
+        <a href="#contact">Contact support</a>
+        <a href="#report">Report a problem</a>
+      </aside>
+      <article class="article">
+        <section class="catalogue" id="features">
+          <h2>Feature guide</h2>
+          <p>Standard is free. Pro includes Standard and unlocks the features marked Pro. Where a tool differs by edition, its row lists what each edition can do.</p>
+          <div class="feature-tools" hidden>
+            <label>Search features
+              <input type="search" id="feature-query" placeholder="Try wire numbering or PDF" autocomplete="off">
+            </label>
+            <label>Filter by edition
+              <select id="feature-edition">
+                <option value="all">All features</option>
+                <option value="standard">Available in Standard</option>
+                <option value="pro">Pro unlocks</option>
+              </select>
+            </label>
+          </div>
+          <p class="filter-status" id="feature-status" role="status" hidden></p>
+          <p id="no-features" hidden>Try a shorter search or choose All features.</p>
+    <section class="topic" id="drafting" data-topic>
+      <h3>CAD drafting and editing</h3>
+      <p class="topic-note">For an annotation that moves with its line, use the dedicated Leader tool. Select the leader to edit its label. For canvas notes, paste Markdown into a text object to format headings, lists and tables.</p>
+      <dl class="capabilities">
+        <div class="capability" data-edition="standard">
+          <dt>Drawing tools</dt>
+          <dd>Draw lines, polylines, arcs, splines, rectangles, circles, ellipses and polygons for schematics and technical drawings.
+            <ul class="editions" aria-label="Edition availability"><li><span class="edition standard">Standard</span></li></ul>
+          </dd>
+        </div>
+        <div class="capability" data-edition="standard">
+          <dt>Precision drafting</dt>
+          <dd>Snap to endpoints, midpoints, centres, intersections, quadrants, nearby geometry and the grid. Use guides, tracking and angular constraints for alignment.
+            <ul class="editions" aria-label="Edition availability"><li><span class="edition standard">Standard</span></li></ul>
+          </dd>
+        </div>
+        <div class="capability" data-edition="standard">
+          <dt>Construction geometry</dt>
+          <dd>Add reference lines and guides to position and align drawing objects.
+            <ul class="editions" aria-label="Edition availability"><li><span class="edition standard">Standard</span></li></ul>
+          </dd>
+        </div>
+        <div class="capability" data-edition="standard">
+          <dt>Geometry editing</dt>
+          <dd>Trim, extend, break, round, stretch, resize, scale, offset, mirror and rotate drawing objects.
+            <ul class="editions" aria-label="Edition availability"><li><span class="edition standard">Standard</span></li></ul>
+          </dd>
+        </div>
+        <div class="capability" data-edition="standard">
+          <dt>Arrays and repeated geometry</dt>
+          <dd>Create rectangular, circular and path-based copies of a selection.
+            <ul class="editions" aria-label="Edition availability"><li><span class="edition standard">Standard</span></li></ul>
+          </dd>
+        </div>
+        <div class="capability" data-edition="standard">
+          <dt>Multilines</dt>
+          <dd>Draw several parallel strokes together and save reusable multiline configurations.
+            <ul class="editions" aria-label="Edition availability"><li><span class="edition standard">Standard</span></li></ul>
+          </dd>
+        </div>
+        <div class="capability" data-edition="standard">
+          <dt>Dimensions and leaders</dt>
+          <dd>Add linear, angular, radius and diameter dimensions, plus leader annotations with editable text.
+            <ul class="editions" aria-label="Edition availability"><li><span class="edition standard">Standard</span></li></ul>
+          </dd>
+        </div>
+        <div class="capability" data-edition="standard">
+          <dt>Canvas text and tables</dt>
+          <dd>Add formatted Markdown text, including Markdown tables, or create editable drawing tables with formulas and cell formatting.
+            <ul class="editions" aria-label="Edition availability"><li><span class="edition standard">Standard</span></li></ul>
+          </dd>
+        </div>
+        <div class="capability" data-edition="standard">
+          <dt>Images and annotations</dt>
+          <dd>Place images and mark up drawings with pen strokes, notes, callouts and stamps.
+            <ul class="editions" aria-label="Edition availability"><li><span class="edition standard">Standard</span></li></ul>
+          </dd>
+        </div>
+        <div class="capability" data-edition="standard">
+          <dt>Layers and groups</dt>
+          <dd>Organise objects with layers and groups. Control layer visibility, locking, opacity, snapping and printing.
+            <ul class="editions" aria-label="Edition availability"><li><span class="edition standard">Standard</span></li></ul>
+          </dd>
+        </div>
+      </dl>
+    </section>
+    <section class="topic" id="schematics" data-topic>
+      <h3>Electrical schematics and automation</h3>
+      <p class="topic-note">Place electrical components and connect their terminals. Use the wire schedule to review From and To connections. Automatic routing and automatic wire numbering require Pro.</p>
+      <dl class="capabilities">
+        <div class="capability" data-edition="standard">
+          <dt>Single-line diagrams and schematics</dt>
+          <dd>Build power and control drawings using electrical symbols, connected wires and component tags.
+            <ul class="editions" aria-label="Edition availability"><li><span class="edition standard">Standard</span></li></ul>
+          </dd>
+        </div>
+        <div class="capability" data-edition="standard">
+          <dt>Electrical components and terminals</dt>
+          <dd>Define terminal locations, pin names, equipment ratings, manufacturer details and custom fields for placed components.
+            <ul class="editions" aria-label="Edition availability"><li><span class="edition standard">Standard</span></li></ul>
+          </dd>
+        </div>
+        <div class="capability" data-edition="both">
+          <dt>Wire routing</dt>
+          <dd>Draw wires manually or use automatic routing and rerouting around drawing geometry.
+            <ul class="editions" aria-label="Edition availability"><li><span class="edition standard">Standard</span> <span class="qualifier">manual routing</span></li><li><span class="edition pro">Pro</span> <span class="qualifier">automatic routing and rerouting</span></li></ul>
+          </dd>
+        </div>
+        <div class="capability" data-edition="standard">
+          <dt>Junctions and wire jumps</dt>
+          <dd>Show connected wire junctions with dots and distinguish crossing wires with jump arches.
+            <ul class="editions" aria-label="Edition availability"><li><span class="edition standard">Standard</span></li></ul>
+          </dd>
+        </div>
+        <div class="capability" data-edition="both">
+          <dt>Wire numbering and schedules</dt>
+          <dd>Assign wire numbers manually or automatically and generate a schedule with From and To connections.
+            <ul class="editions" aria-label="Edition availability"><li><span class="edition standard">Standard</span> <span class="qualifier">manual numbering and wire schedule</span></li><li><span class="edition pro">Pro</span> <span class="qualifier">automatic numbering</span></li></ul>
+          </dd>
+        </div>
+        <div class="capability" data-edition="standard">
+          <dt>Cross-sheet connections</dt>
+          <dd>Connect related circuit points across sheets and trace wiring between views.
+            <ul class="editions" aria-label="Edition availability"><li><span class="edition standard">Standard</span></li></ul>
+          </dd>
+        </div>
+        <div class="capability" data-edition="pro">
+          <dt>Bills of materials and component schedules</dt>
+          <dd>Generate schedules from drawing components and reuse the information in Project Documents.
+            <ul class="editions" aria-label="Edition availability"><li><span class="edition pro">Pro</span></li></ul>
+          </dd>
+        </div>
+        <div class="capability" data-edition="standard">
+          <dt>Drawing issues and revisions</dt>
+          <dd>Record drawing issues and revisions and review them alongside drawing content.
+            <ul class="editions" aria-label="Edition availability"><li><span class="edition standard">Standard</span></li></ul>
+          </dd>
+        </div>
+      </dl>
+    </section>
+    <section class="topic" id="simulation" data-topic>
+      <h3>Circuit simulation and ladder programming</h3>
+      <p class="topic-note">Use the ladder editor’s Edit mode to build the program, then switch to Simulate to test it. Before exporting a relay or controller drawing, check the control supply under Program properties.</p>
+      <dl class="capabilities">
+        <div class="capability" data-edition="pro">
+          <dt>Interactive circuit simulation</dt>
+          <dd>Test circuit behaviour by operating switches and inputs and viewing the resulting states of relays, indicators and loads.
+            <ul class="editions" aria-label="Edition availability"><li><span class="edition pro">Pro</span></li></ul>
+          </dd>
+        </div>
+        <div class="capability" data-edition="pro">
+          <dt>Visual power paths</dt>
+          <dd>See energised paths and component states on the drawing while the simulation runs.
+            <ul class="editions" aria-label="Edition availability"><li><span class="edition pro">Pro</span></li></ul>
+          </dd>
+        </div>
+        <div class="capability" data-edition="pro">
+          <dt>Simulation scenarios</dt>
+          <dd>Configure test conditions and compare circuit behaviour under different input and operating states.
+            <ul class="editions" aria-label="Edition availability"><li><span class="edition pro">Pro</span></li></ul>
+          </dd>
+        </div>
+        <div class="capability" data-edition="pro">
+          <dt>Network analysis</dt>
+          <dd>Examine calculated steady-state voltage, current, power and related values for supported networks.
+            <ul class="editions" aria-label="Edition availability"><li><span class="edition pro">Pro</span></li></ul>
+          </dd>
+        </div>
+        <div class="capability" data-edition="pro">
+          <dt>Analogue controls and oscilloscope</dt>
+          <dd>Adjust analogue inputs with sliders and dials and inspect changing signals in an oscilloscope view.
+            <ul class="editions" aria-label="Edition availability"><li><span class="edition pro">Pro</span></li></ul>
+          </dd>
+        </div>
+        <div class="capability" data-edition="pro">
+          <dt>Simulation snapshots and reports</dt>
+          <dd>Capture a circuit state, review the recorded values and share a PDF report.
+            <ul class="editions" aria-label="Edition availability"><li><span class="edition pro">Pro</span></li></ul>
+          </dd>
+        </div>
+        <div class="capability" data-edition="pro">
+          <dt>Ladder logic editor</dt>
+          <dd>Build ladder programs with rungs, branches, contacts, coils, timers, counters and analogue comparisons.
+            <ul class="editions" aria-label="Edition availability"><li><span class="edition pro">Pro</span></li></ul>
+          </dd>
+        </div>
+        <div class="capability" data-edition="pro">
+          <dt>Ladder testing and interchange</dt>
+          <dd>Simulate ladder logic with digital and analogue tags and import or export programs in GridCAD’s ladder format.
+            <ul class="editions" aria-label="Edition availability"><li><span class="edition pro">Pro</span></li></ul>
+          </dd>
+        </div>
+        <div class="capability" data-edition="pro">
+          <dt>Ladder-to-canvas export</dt>
+          <dd>Generate relay or controller drawings from ladder programs, choose AC or DC control supply and produce a parts list.
+            <ul class="editions" aria-label="Edition availability"><li><span class="edition pro">Pro</span></li></ul>
+          </dd>
+        </div>
+      </dl>
+    </section>
+    <section class="topic" id="engineering" data-topic>
+      <h3>Engineering calculations and enclosure design</h3>
+      <p class="topic-note">Use the enclosure wizard to start from frame dimensions. Verify calculator inputs, units and assumptions before using results in a drawing or specification.</p>
+      <dl class="capabilities">
+        <div class="capability" data-edition="pro">
+          <dt>Electrical calculators</dt>
+          <dd>Work through calculations for power, motors, cables, voltage drop, fault current, transformers, protection, earthing, solar and other electrical topics.
+            <ul class="editions" aria-label="Edition availability"><li><span class="edition pro">Pro</span></li></ul>
+          </dd>
+        </div>
+        <div class="capability" data-edition="standard">
+          <dt>Drawing-input calculator</dt>
+          <dd>Enter arithmetic directly while setting dimensions and numeric values in supported drawing tools.
+            <ul class="editions" aria-label="Edition availability"><li><span class="edition standard">Standard</span></li></ul>
+          </dd>
+        </div>
+        <div class="capability" data-edition="pro">
+          <dt>Custom calculators</dt>
+          <dd>Create reusable calculators with your own inputs and formulas.
+            <ul class="editions" aria-label="Edition availability"><li><span class="edition pro">Pro</span></li></ul>
+          </dd>
+        </div>
+        <div class="capability" data-edition="pro">
+          <dt>Calculation tables</dt>
+          <dd>Place calculator inputs, results and formulas on the drawing as a table.
+            <ul class="editions" aria-label="Edition availability"><li><span class="edition pro">Pro</span></li></ul>
+          </dd>
+        </div>
+        <div class="capability" data-edition="pro">
+          <dt>Enclosure design wizard</dt>
+          <dd>Build enclosure frames and drawings from dimensions and configurable frame settings.
+            <ul class="editions" aria-label="Edition availability"><li><span class="edition pro">Pro</span></li></ul>
+          </dd>
+        </div>
+        <div class="capability" data-edition="both">
+          <dt>Enclosure views and accessories</dt>
+          <dd>Create orthographic enclosure views and position details such as hinges, locks, handles, vents and gland plates.
+            <ul class="editions" aria-label="Edition availability"><li><span class="edition standard">Standard</span> <span class="qualifier">edit existing enclosures</span></li><li><span class="edition pro">Pro</span> <span class="qualifier">create new parametric enclosures and views</span></li></ul>
+          </dd>
+        </div>
+        <div class="capability" data-edition="both">
+          <dt>Enclosure templates and parameters</dt>
+          <dd>Save enclosure designs for reuse and control repeatable geometry through named parameters.
+            <ul class="editions" aria-label="Edition availability"><li><span class="edition standard">Standard</span> <span class="qualifier">edit existing enclosures and save within quota</span></li><li><span class="edition pro">Pro</span> <span class="qualifier">create or place enclosures from templates</span></li></ul>
+          </dd>
+        </div>
+      </dl>
+    </section>
+    <section class="topic" id="library" data-topic>
+      <h3>Reusable library and parametric design</h3>
+      <p class="topic-note">In Standard, the 10 saved items are shared across symbols, components, canvas templates, assemblies and enclosures. You can place available symbols repeatedly.</p>
+      <dl class="capabilities">
+        <div class="capability" data-edition="both">
+          <dt>Symbol library</dt>
+          <dd>Organise and repeatedly place electrical symbols from a shared library.
+            <ul class="editions" aria-label="Edition availability"><li><span class="edition standard">Standard</span> <span class="qualifier">shared 10-item allowance</span></li><li><span class="edition pro">Pro</span> <span class="qualifier">unlimited saved items</span></li></ul>
+          </dd>
+        </div>
+        <div class="capability" data-edition="both">
+          <dt>Custom symbol and component creation</dt>
+          <dd>Turn drawing geometry into reusable symbols or electrical components with defined terminals and metadata.
+            <ul class="editions" aria-label="Edition availability"><li><span class="edition standard">Standard</span> <span class="qualifier">shared 10-item allowance</span></li><li><span class="edition pro">Pro</span> <span class="qualifier">unlimited saved items</span></li></ul>
+          </dd>
+        </div>
+        <div class="capability" data-edition="both">
+          <dt>Assemblies</dt>
+          <dd>Save and place groups of related drawing objects as reusable assemblies.
+            <ul class="editions" aria-label="Edition availability"><li><span class="edition standard">Standard</span> <span class="qualifier">shared 10-item allowance</span></li><li><span class="edition pro">Pro</span> <span class="qualifier">unlimited saved items</span></li></ul>
+          </dd>
+        </div>
+        <div class="capability" data-edition="standard">
+          <dt>Parametric library items</dt>
+          <dd>Drive dimensions and visibility from parameters to produce variants of reusable components.
+            <ul class="editions" aria-label="Edition availability"><li><span class="edition standard">Standard</span></li></ul>
+          </dd>
+        </div>
+        <div class="capability" data-edition="pro">
+          <dt>Library transfer</dt>
+          <dd>Exchange supported symbol and library packages between projects or installations.
+            <ul class="editions" aria-label="Edition availability"><li><span class="edition pro">Pro</span></li></ul>
+          </dd>
+        </div>
+      </dl>
+    </section>
+    <section class="topic" id="publishing" data-topic>
+      <h3>Layouts, PDFs and file exchange</h3>
+      <p class="topic-note">To publish drawing sheets, open the Layouts tab in the Drawing Inspector. Export a single layout from its card or use Publish to select multiple sheets. Review the PDF before sharing.</p>
+      <dl class="capabilities">
+        <div class="capability" data-edition="standard">
+          <dt>Model space and sheet layouts</dt>
+          <dd>Draw in model space and arrange scaled views on printable sheets.
+            <ul class="editions" aria-label="Edition availability"><li><span class="edition standard">Standard</span></li></ul>
+          </dd>
+        </div>
+        <div class="capability" data-edition="standard">
+          <dt>Viewports and drawing zones</dt>
+          <dd>Control which area of the drawing appears on each sheet or in a document.
+            <ul class="editions" aria-label="Edition availability"><li><span class="edition standard">Standard</span></li></ul>
+          </dd>
+        </div>
+        <div class="capability" data-edition="both">
+          <dt>Layout templates and automatic layouts</dt>
+          <dd>Reuse sheet configurations and generate layouts for repeatable drawing sets.
+            <ul class="editions" aria-label="Edition availability"><li><span class="edition standard">Standard</span> <span class="qualifier">manual layouts and templates</span></li><li><span class="edition pro">Pro</span> <span class="qualifier">automatic layout generation</span></li></ul>
+          </dd>
+        </div>
+        <div class="capability" data-edition="standard">
+          <dt>Title blocks and drawing registers</dt>
+          <dd>Use project and company data in title blocks, number sheets and generate drawing registers and revision tables.
+            <ul class="editions" aria-label="Edition availability"><li><span class="edition standard">Standard</span></li></ul>
+          </dd>
+        </div>
+        <div class="capability" data-edition="both">
+          <dt>PDF import and placement</dt>
+          <dd>Import PDF pages, place them on the canvas, or reference externally stored PDFs using linked import.
+            <ul class="editions" aria-label="Edition availability"><li><span class="edition standard">Standard</span> <span class="qualifier">use existing project PDF sources</span></li><li><span class="edition pro">Pro</span> <span class="qualifier">add new PDF sources</span></li></ul>
+          </dd>
+        </div>
+        <div class="capability" data-edition="standard">
+          <dt>PDF markup and redaction</dt>
+          <dd>Annotate drawings and apply redactions to selected content in the PDF workflow.
+            <ul class="editions" aria-label="Edition availability"><li><span class="edition standard">Standard</span></li></ul>
+          </dd>
+        </div>
+        <div class="capability" data-edition="standard">
+          <dt>PDF publishing</dt>
+          <dd>Preview, select and publish drawing sheets to PDF, with vector or smaller-file options where supported.
+            <ul class="editions" aria-label="Edition availability"><li><span class="edition standard">Standard</span></li></ul>
+          </dd>
+        </div>
+        <div class="capability" data-edition="pro">
+          <dt>DXF exchange</dt>
+          <dd>Import and export supported drawing geometry for use in other CAD software.
+            <ul class="editions" aria-label="Edition availability"><li><span class="edition pro">Pro</span></li></ul>
+          </dd>
+        </div>
+        <div class="capability" data-edition="standard">
+          <dt>Portable drawing bundles</dt>
+          <dd>Package drawings with supported linked assets so the project can be transferred with its references.
+            <ul class="editions" aria-label="Edition availability"><li><span class="edition standard">Standard</span></li></ul>
+          </dd>
+        </div>
+      </dl>
+    </section>
+    <section class="topic" id="documents" data-topic>
+      <h3>Project Documents</h3>
+      <p class="topic-note">Use Page Preview to review pagination, numbering and layout. When converting an imported PDF page, check the extracted text and block types in the preview before choosing Insert Blocks.</p>
+      <dl class="capabilities">
+        <div class="capability" data-edition="pro">
+          <dt>Multiple documents per project</dt>
+          <dd>Keep technical specifications, tender submissions, schedules, inspection records and reports in the drawing project.
+            <ul class="editions" aria-label="Edition availability"><li><span class="edition pro">Pro</span></li></ul>
+          </dd>
+        </div>
+        <div class="capability" data-edition="pro">
+          <dt>Block editor</dt>
+          <dd>Build sections from editable text, headings, lists, callouts, tables, images, drawing views and PDF pages.
+            <ul class="editions" aria-label="Edition availability"><li><span class="edition pro">Pro</span></li></ul>
+          </dd>
+        </div>
+        <div class="capability" data-edition="pro">
+          <dt>Markdown editing</dt>
+          <dd>Paste Markdown, preview the formatted content and optionally split it into native document blocks.
+            <ul class="editions" aria-label="Edition availability"><li><span class="edition pro">Pro</span></li></ul>
+          </dd>
+        </div>
+        <div class="capability" data-edition="pro">
+          <dt>PDF-to-editable-block conversion</dt>
+          <dd>Extract selectable text or use on-device OCR for scanned pages. Review extracted blocks and change their types before insertion.
+            <ul class="editions" aria-label="Edition availability"><li><span class="edition pro">Pro</span></li></ul>
+          </dd>
+        </div>
+        <div class="capability" data-edition="pro">
+          <dt>Document styles and block overrides</dt>
+          <dd>Apply shared typography and appearance to headings, text and tables, with per-block overrides and optional PDF formatting on conversion.
+            <ul class="editions" aria-label="Edition availability"><li><span class="edition pro">Pro</span></li></ul>
+          </dd>
+        </div>
+        <div class="capability" data-edition="pro">
+          <dt>Block selection and combining</dt>
+          <dd>Reorder, duplicate or move blocks, and combine selected text blocks into one while joining lines or keeping paragraph breaks.
+            <ul class="editions" aria-label="Edition availability"><li><span class="edition pro">Pro</span></li></ul>
+          </dd>
+        </div>
+        <div class="capability" data-edition="pro">
+          <dt>Linked drawing content</dt>
+          <dd>Insert drawing views and schedules into documents and refresh them when the source changes.
+            <ul class="editions" aria-label="Edition availability"><li><span class="edition pro">Pro</span></li></ul>
+          </dd>
+        </div>
+        <div class="capability" data-edition="pro">
+          <dt>Engineering templates</dt>
+          <dd>Start from templates for technical specifications, tender submissions, equipment schedules, bills of materials and inspection or commissioning documents.
+            <ul class="editions" aria-label="Edition availability"><li><span class="edition pro">Pro</span></li></ul>
+          </dd>
+        </div>
+        <div class="capability" data-edition="pro">
+          <dt>Inspection checklists and summaries</dt>
+          <dd>Record inspection items and compile their status in a document summary.
+            <ul class="editions" aria-label="Edition availability"><li><span class="edition pro">Pro</span></li></ul>
+          </dd>
+        </div>
+        <div class="capability" data-edition="pro">
+          <dt>Reusable blocks and sections</dt>
+          <dd>Save frequently used content and insert it into other project documents.
+            <ul class="editions" aria-label="Edition availability"><li><span class="edition pro">Pro</span></li></ul>
+          </dd>
+        </div>
+        <div class="capability" data-edition="pro">
+          <dt>Cover pages and document control</dt>
+          <dd>Design and reuse cover layouts, manage document metadata and include revision history.
+            <ul class="editions" aria-label="Edition availability"><li><span class="edition pro">Pro</span></li></ul>
+          </dd>
+        </div>
+        <div class="capability" data-edition="pro">
+          <dt>Navigation and cross-references</dt>
+          <dd>Navigate by outline, search across project documents and link to sections, figures and tables.
+            <ul class="editions" aria-label="Edition availability"><li><span class="edition pro">Pro</span></li></ul>
+          </dd>
+        </div>
+        <div class="capability" data-edition="pro">
+          <dt>Contents and caption lists</dt>
+          <dd>Generate a clickable table of contents and lists of figures and tables, with caption and heading numbering.
+            <ul class="editions" aria-label="Edition availability"><li><span class="edition pro">Pro</span></li></ul>
+          </dd>
+        </div>
+        <div class="capability" data-edition="pro">
+          <dt>Smart Fit and PDF preflight</dt>
+          <dd>Reduce avoidable page breaks, review layout issues and check references and other export problems before publishing.
+            <ul class="editions" aria-label="Edition availability"><li><span class="edition pro">Pro</span></li></ul>
+          </dd>
+        </div>
+        <div class="capability" data-edition="pro">
+          <dt>Document PDF preview and export</dt>
+          <dd>Preview the paginated document, then share it as a PDF or add it to the canvas PDF collection.
+            <ul class="editions" aria-label="Edition availability"><li><span class="edition pro">Pro</span></li></ul>
+          </dd>
+        </div>
+        <div class="capability" data-edition="pro">
+          <dt>Document version history</dt>
+          <dd>Save named versions and revisit earlier document states.
+            <ul class="editions" aria-label="Edition availability"><li><span class="edition pro">Pro</span></li></ul>
+          </dd>
+        </div>
+      </dl>
+    </section>
+    <section class="topic" id="workspace" data-topic>
+      <h3>Workspace and recovery</h3>
+      <p class="topic-note">Use drawing history to revisit a saved drawing state or Recover Drawings to look for an autosaved copy. Save recovered work to Files under a new name.</p>
+      <dl class="capabilities">
+        <div class="capability" data-edition="standard">
+          <dt>Drawing history</dt>
+          <dd>Capture drawing versions, compare a saved state with the current drawing and restore or continue from an earlier version.
+            <ul class="editions" aria-label="Edition availability"><li><span class="edition standard">Standard</span></li></ul>
+          </dd>
+        </div>
+        <div class="capability" data-edition="standard">
+          <dt>Autosave and drawing recovery</dt>
+          <dd>Recover locally saved drawing copies and manage stored recovery items.
+            <ul class="editions" aria-label="Edition availability"><li><span class="edition standard">Standard</span></li></ul>
+          </dd>
+        </div>
+        <div class="capability" data-edition="standard">
+          <dt>Project and file search</dt>
+          <dd>Find drawings and related files across recent projects and configured folders.
+            <ul class="editions" aria-label="Edition availability"><li><span class="edition standard">Standard</span></li></ul>
+          </dd>
+        </div>
+        <div class="capability" data-edition="standard">
+          <dt>Customisable workspace</dt>
+          <dd>Configure toolbars, shortcuts, themes and drawing units. Use touch, Apple Pencil, keyboard or pointer input.
+            <ul class="editions" aria-label="Edition availability"><li><span class="edition standard">Standard</span></li></ul>
+          </dd>
+        </div>
+        <div class="capability" data-edition="standard">
+          <dt>Offline drafting and file storage</dt>
+          <dd>Work on drawings locally and save projects to locations you select in Files.
+            <ul class="editions" aria-label="Edition availability"><li><span class="edition standard">Standard</span></li></ul>
+          </dd>
+        </div>
+      </dl>
+    </section>
+        </section>
+        <section id="help"><h2>Common questions</h2>
+<details><summary>What is the difference between Standard and Pro?</summary><p>Standard is free. It includes 2D drafting, manual electrical wiring and numbering, sheet layouts and drawing PDF publishing. In version 1.1.0, Pro is a one-time in-app purchase that unlocks features such as simulation, Project Documents, advanced automation and DXF exchange. The feature guide lists the edition for each tool.</p></details><details><summary>How should I use one iCloud drawing on two devices?</summary><p>Save the drawing to iCloud Drive using the app’s file controls. Finish editing on the first device, confirm the drawing is saved and allow iCloud to sync before opening it on the second device. Avoid editing the same file on both devices at once. If the app reports that the file changed elsewhere, save a copy with a different name to preserve your changes before reopening the latest file.</p></details>
+<details><summary>Why can’t I import another PDF in Standard?</summary><p>Standard can use PDF sources already in a project. Adding a new PDF source, including linked import, requires Pro. Publishing drawing sheets to PDF is available in Standard.</p></details><details><summary>Why did a PDF page convert differently from the original?</summary><p>An imported page can be converted into editable document blocks with Pro. GridCAD extracts selectable text or uses on-device text recognition for scans. Use the conversion preview to correct block types and inspect styling before inserting the blocks. Keep the original PDF page when you need to retain its exact appearance.</p></details><details><summary>How do I share my complete Library?</summary><p>In Library, choose Export Entire Library and save the .gridLibrary file. On the other device, use Import Entire Library and select that file. Review its contents and duplicate options before importing. Skip keeps existing matching items; Keep Both creates additional items; Replace replaces matching items. Library package transfer requires Pro.</p><p>In versions that support file associations, opening a .gridLibrary file from Files or Finder also starts the import workflow. Existing .zip symbol packages can be imported through the Library’s Import command.</p></details>
 <details><summary>How do I restore GridCAD Pro?</summary><p>Use the same Apple Account that originally purchased Pro and choose Restore Purchases on the Pro screen. An internet connection may be needed to contact Apple. The one-time unlock is a non-consumable purchase. If access is still missing, email support with the app version and the message shown; do not send payment-card details.</p></details>
 <details><summary>How do custom calculators work?</summary><p>Open the Calculators tab, then Custom Calculators. Use Tutorial for the supported JSON format and instructions. Import the JSON file, check its inputs, assumptions and verification examples, and calculate. Where available, paste results into the drawing as a table snapshot. The snapshot does not update automatically when inputs change. Units are display labels; the calculator file must implement any unit conversion.</p><p>Check engineering formulas and source data independently before relying on a result. An imported file is not a certification or approval.</p></details>
 <details><summary>What can I do after a crash or a save problem?</summary><p>Review available recovery copies through Recover Drawings. Save recovered work to Files for a durable copy. If the file changed elsewhere, use Save a Copy with a different name. Send support the steps that reproduce the issue and, if you choose, a diagnostic report exported from Diagnostics.</p></details>
 <details><summary>How do I manage camera and photo access?</summary><p>Camera access is used when you choose Take Picture. Select images through the app’s photo controls. You can manage permissions in device Settings; core drawing remains available without camera or photo access.</p></details>
-</section></article></div></main><footer class="footer"><div class="wrap footer-inner"><p>© 2026 Michael McIntyre · gridCAD SLD</p><div><a href="support.html">Support</a><a href="privacy.html">Privacy policy</a><a href="mailto:mikegencor1@gmail.com">Email</a></div></div></footer></body></html>
+</section>
+        <section id="contact"><h2>Contact the developer</h2><p>For technical help, feature requests or privacy questions, contact Michael McIntyre.</p><p class="contact"><a href="mailto:mikegencor1@gmail.com?subject=GridCAD%20Electrical%20Support">mikegencor1@gmail.com</a></p><p class="fine">Opening the email link uses your mail app. This website does not submit a support form or automatically upload your files.</p></section>
+        <section id="report"><h2>Help us reproduce the problem</h2><ul><li>App version and build number from the app’s About screen.</li><li>Device model and operating-system version.</li><li>The steps you took, what you expected, and what happened.</li><li>A screenshot or diagnostic report, if useful and safe to share.</li></ul><p>Avoid sending confidential drawings, client details, passwords or payment information. Use a small example drawing where possible.</p></section>
+      </article>
+    </div>
+  </main>
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <p>© 2026 Michael McIntyre · GridCAD Electrical</p>
+      <div><a href="support.html">Support</a><a href="privacy.html">Privacy policy</a><a href="mailto:mikegencor1@gmail.com">Email</a></div>
+    </div>
+  </footer>
+  <script>
+    const query = document.querySelector('#feature-query');
+    const edition = document.querySelector('#feature-edition');
+    const status = document.querySelector('#feature-status');
+    const noFeatures = document.querySelector('#no-features');
+    const topics = Array.from(document.querySelectorAll('[data-topic]'), topic => ({
+      element: topic,
+      link: document.querySelector('.topic-links a[href="#' + topic.id + '"]'),
+      entries: Array.from(topic.querySelectorAll('[data-edition]'), element => ({
+        element,
+        text: element.textContent.toLowerCase(),
+        edition: element.dataset.edition
+      }))
+    }));
+
+    function updateFeatures() {
+      const terms = query.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+      const selectedEdition = edition.value;
+      let count = 0;
+
+      for (const topic of topics) {
+        let visible = 0;
+        for (const entry of topic.entries) {
+          const matchesEdition = selectedEdition === 'all' ||
+            entry.edition === selectedEdition || entry.edition === 'both';
+          const matchesQuery = terms.every(term => entry.text.includes(term));
+          entry.element.hidden = !(matchesEdition && matchesQuery);
+          if (!entry.element.hidden) visible += 1;
+        }
+        topic.element.hidden = visible === 0;
+        topic.link.hidden = visible === 0;
+        count += visible;
+      }
+
+      status.textContent = count + (count === 1 ? ' feature shown' : ' features shown');
+      noFeatures.hidden = count > 0;
+    }
+
+    query.addEventListener('input', updateFeatures);
+    edition.addEventListener('change', updateFeatures);
+    document.querySelector('.feature-tools').hidden = false;
+    status.hidden = false;
+    updateFeatures();
+  </script>
+</body>
+</html>
